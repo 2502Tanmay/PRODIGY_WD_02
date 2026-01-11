@@ -1,0 +1,153 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --container-bg: rgba(255, 255, 255, 0.1);
+    --text-color: white;
+    --lap-bg: rgba(255, 255, 255, 0.2);
+}
+
+body.light {
+    --bg-gradient: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    --container-bg: rgba(0, 0, 0, 0.08);
+    --text-color: #222;
+    --lap-bg: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    user-select: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 380px;
+    padding: 28px 22px;
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+
+    text-align: center;
+    position: relative;
+}
+
+
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 18px;
+}
+
+
+#display {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+
+    font-size: clamp(2.1rem, 6vw, 3rem);
+    letter-spacing: 0.12em;
+
+    margin: 18px 0 24px;
+    text-align: center;
+}
+
+
+
+.controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+button {
+    min-width: 110px;
+}
+
+
+button {
+    padding: 12px 24px;
+    min-width: 120px;
+    font-size: 1.05em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    touch-action: manipulation;
+}
+
+#startStop {
+    background: #4CAF50;
+    color: white;
+}
+
+#lap {
+    background: #2196F3;
+    color: white;
+}
+
+#reset {
+    background: #f44336;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#laps {
+    margin-top: 18px;
+    width: 100%;
+}
+
+
+#laps strong {
+    display: block;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.lap-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    font-family: 'Courier New', monospace;
+}
+
+.lap-item:last-child {
+    border-bottom: none;
+}
+
+.lap-time {
+    color: #FFD700;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.6em;
+    cursor: pointer;
+    color: var(--text-color);
+}
